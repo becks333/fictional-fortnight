@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SRC Voting Login</title>
+
+<!-- FIXED PATH (make sure folder names match exactly) -->
+<link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<div class="bg-wrapper">
+
+  <div class="login-container">
+    
+    <div class="overlay"></div>
+
+    <!-- FIX: Added fallback text -->
+    <div class="logo">
+      <img src="images/knust_logo.png" alt="KNUST Logo" onerror="this.style.display='none'">
+    </div>
+
+    <h2>SRC Online Voting Portal</h2>
+    <p class="note">Please login with your student ID and password to vote.</p>
+
+    <!-- FIX: added action prevention -->
+    <form id="loginForm">
+      <input type="text" id="studentId" placeholder="Student ID" required>
+      <input type="password" id="password" placeholder="Password" required>
+      <button type="submit">Login</button>
+      <p id="loginError" class="error"></p>
+    </form>
+<p>Don't have an account? <a href="register.html">Register here</a></p>
+    <p class="footer-note">© 2026 KNUST SRC Elections. All Rights Reserved.</p>
+  </div>
+
+</div>
+
+<!-- FIX: Move script to bottom (already good) -->
+<script src="js/script.js"></script>
+
+</body>
+</html>

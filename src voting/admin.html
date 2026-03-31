@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Administrative Results Panel</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- ADMIN LOGIN SECTION -->
+    <div id="adminLogin">
+        <h2>Administrative Authentication</h2>
+        <p>Please enter the authorized password to access election results.</p>
+
+        <input type="password" id="adminPassword" placeholder="Enter Admin Password">
+        <button onclick="verifyAdmin()">Access Results</button>
+        <p id="adminError" class="error"></p>
+    </div>
+
+    <!-- RESULTS SECTION (HIDDEN BY DEFAULT) -->
+    <div id="resultsSection" style="display:none; margin-top:30px;">
+
+        <h2>Election Results Summary</h2>
+
+        <h3>President</h3>
+        <ul id="presResults"></ul>
+
+        <h3>Vice President</h3>
+        <ul id="vpResults"></ul>
+
+        <button onclick="clearResults()">Reset Votes</button>
+    </div>
+
+</div>
+
+<script>
+
+const ADMIN_PASSWORD = "SRC2026Admin"; // Change this
+
+function verifyAdmin() {
+
+    const entered = document.getElementById("adminPassword").value;
+
+    if (entered === ADMIN_PASSWORD) {
+
+        document.getElementById("adminLogin").style.display = "none";
+        document.getElementById("resultsSection").style.display = "block";
+
+        loadResults();
+
+    } else {
+        document.getElementById("adminError").textContent =
+            "Access denied. Incorrect password.";
+    }
+}
+
+function loadResults() {
+
+    let votes = JSON.parse(localStorage.getItem("votes")) || {president:{}, vp:{}};
+
+    const presList = document.getElementById("presResults");
+    const vpList = document.getElementById("vpResults");
+
+    presList.innerHTML = "";
+    vpList.innerHTML = "";
+
+    for (let candidate in votes.president) {
+        presList.innerHTML += `<li>${candidate}: ${votes.president[candidate]} votes</li>`;
+    }
+
+    for (let candidate in votes.vp) {
+        vpList.innerHTML += `<li>${candidate}: ${votes.vp[candidate]} votes</li>`;
+    }
+}
+
+function clearResults() {
+    localStorage.removeItem("votes");
+    location.reload();
+}
+
+</script>
+
+</body>
+</html>

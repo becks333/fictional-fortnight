@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SRC Voter Registration</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- BACKGROUND WRAPPER -->
+<div class="bg-wrapper">
+
+  <!-- REGISTER CONTAINER -->
+  <div class="login-container">
+
+    <!-- ANIMATED OVERLAY -->
+    <div class="overlay"></div>
+
+    <!-- KNUST Logo -->
+    <div class="logo">
+      <img src="images/knust_logo.png" alt="KNUST Logo" onerror="this.style.display='none'">
+    </div>
+
+    <h2>SRC Voter Registration</h2>
+    <p class="note">Fill in your details to create an account.</p>
+
+    <form id="registerForm">
+      <input type="text" id="regId" placeholder="Student ID" required>
+      <input type="text" id="fullName" placeholder="Full Name" required>
+      <input type="text" id="faculty" placeholder="Faculty" required>
+      <input type="text" id="department" placeholder="Department" required>
+      <input type="password" id="regPass" placeholder="Password" required>
+      <button type="submit">Register</button>
+      <p id="regMsg" class="error"></p>
+      <p class="footer-note">Already registered? <a href="index.html">Login here</a></p>
+    </form>
+
+    <p class="footer-note">© 2026 KNUST SRC Elections. All Rights Reserved.</p>
+  </div>
+
+</div>
+
+<script src="js/script.js"></script>
+</body>
+</html>

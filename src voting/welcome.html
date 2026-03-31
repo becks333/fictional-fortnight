@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Welcome - KNUST SRC Voting</title>
+<style>
+/* RESET */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* BODY & BACKGROUND */
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(to right, #43cea2, #185a9d);
+    color: #fff;
+    text-align: center;
+    padding: 20px;
+}
+
+/* LOGO */
+.logo img {
+    width: 120px;
+    margin-bottom: 20px;
+}
+
+/* WELCOME TEXT */
+h1 {
+    font-size: 2.2rem;
+    margin-bottom: 10px;
+}
+
+p {
+    font-size: 1.1rem;
+    margin-bottom: 30px;
+}
+
+/* BUTTONS */
+button {
+    padding: 12px 25px;
+    margin: 10px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1rem;
+    transition: 0.3s;
+}
+
+#loginBtn {
+    background-color: #4CAF50;
+    color: #fff;
+}
+
+#loginBtn:hover {
+    background-color: #45a049;
+}
+
+#registerBtn {
+    background-color: #ff9800;
+    color: #fff;
+}
+
+#registerBtn:hover {
+    background-color: #e68900;
+}
+
+/* FOOTER */
+footer {
+    position: absolute;
+    bottom: 15px;
+    width: 100%;
+    text-align: center;
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.8);
+}
+</style>
+</head>
+<body>
+
+<div class="logo">
+    <img src="images/knust_logo.png" alt="KNUST Logo" onerror="this.style.display='none'">
+</div>
+
+<h1>Welcome to KNUST SRC Voting System</h1>
+<p>Participate in the SRC elections securely and easily.</p>
+
+<div class="buttons">
+    <button id="loginBtn" onclick="window.location.href='index.html'">Login</button>
+    <button id="registerBtn" onclick="window.location.href='register.html'">Register</button>
+</div>
+
+<footer>© 2026 KNUST SRC Elections. All Rights Reserved.</footer>
+
+</body>
+</html>

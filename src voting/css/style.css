@@ -1,0 +1,798 @@
+/* ===============================
+   ROOT COLORS (GREEN & GOLD)
+================================= */
+:root {
+    --knust-green: #006400;
+    --knust-green-dark: #004d00;
+    --knust-gold: #FFD700;
+    --knust-light-gold: rgba(255, 248, 220, 0.15); /* transparent gold */
+    --neutral-bg: rgba(244, 246, 243, 0.15);        /* light transparent background */
+}
+
+/* ===============================
+   RESET
+================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ===============================
+   BODY
+================================= */
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #222;
+    background: url("../images/background.png") no-repeat center center fixed;
+    background-size: cover;
+}
+
+/* ===============================
+   HEADER
+================================= */
+.header, .main-header {
+    background: rgba(0, 100, 0, 0.75);
+    color: var(--knust-gold);
+    text-align: center;
+    padding: 25px 20px;
+    border-radius: 0 0 12px 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+}
+
+.header h1, .main-header h1 {
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.header p, .main-header p {
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+/* ===============================
+   NAVBAR
+================================= */
+.navbar {
+    background: rgba(255, 215, 0, 0.25); /* glassy gold */
+    padding: 12px 20px;
+    border-radius: 8px;
+    margin: 15px auto;
+    max-width: 95%;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+    text-align: center;
+}
+
+.navbar span {
+    font-weight: 600;
+    color: var(--knust-green-dark);
+}
+
+/* ===============================
+   MAIN CONTAINERS
+================================= */
+.container, .dashboard-container, .login-container, .card, .info-box {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 12px;
+    padding: 30px 40px;
+    margin: 40px auto;
+    max-width: 900px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+}
+
+/* ===============================
+   HEADINGS
+================================= */
+h2, .card h4, .info-box h3 {
+    color: var(--knust-green);
+}
+
+h2 {
+    border-bottom: 3px solid var(--knust-gold);
+    padding-bottom: 10px;
+    margin-bottom: 25px;
+}
+
+/* ===============================
+   INPUT FIELDS
+================================= */
+input {
+    width: 100%;
+    padding: 12px;
+    margin: 12px 0;
+    border: 1px solid rgba(255,255,255,0.4);
+    border-radius: 6px;
+    font-size: 15px;
+    background: rgba(255,255,255,0.2);
+    color: #222;
+}
+
+input:focus {
+    outline: none;
+    border: 2px solid var(--knust-green);
+    background: rgba(255,255,255,0.25);
+}
+
+/* ===============================
+   BUTTONS
+================================= */
+button, .primary-btn, .secondary-btn {
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+button, .primary-btn {
+    background-color: var(--knust-green);
+    color: var(--knust-gold);
+    padding: 12px 20px;
+}
+
+button:hover, .primary-btn:hover {
+    background-color: var(--knust-green-dark);
+    transform: translateY(-2px);
+}
+
+.secondary-btn {
+    background-color: rgba(108,117,125,0.7);
+    color: white;
+    padding: 12px 20px;
+}
+
+.secondary-btn:hover {
+    background-color: rgba(84,91,98,0.7);
+}
+
+/* ===============================
+   ERROR MESSAGE
+================================= */
+.error {
+    color: #b00020;
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+/* ===============================
+   INFO BOX
+================================= */
+.info-box {
+    border-left: 5px solid var(--knust-green);
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 30px;
+}
+
+/* ===============================
+   CANDIDATE CARDS
+================================= */
+.candidates {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+.card {
+    flex: 1 1 45%;
+    padding: 20px;
+    text-align: center;
+    transition: 0.3s ease;
+}
+
+.card img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 6px;
+    margin-bottom: 10px;
+}
+
+.card h4 {
+    margin: 10px 0 5px 0;
+}
+
+.card:hover {
+    border: 2px solid var(--knust-green);
+}
+
+.card.selected {
+    border: 2px solid var(--knust-green);
+    background-color: var(--knust-light-gold);
+}
+
+/* ===============================
+   VOTER GUIDELINES
+================================= */
+.voter-guidelines {
+    background: rgba(255, 248, 220, 0.15);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 12px;
+    padding: 30px 35px;
+    margin-bottom: 40px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+}
+
+.voter-guidelines h2 {
+    color: var(--knust-green);
+    border-bottom: 3px solid var(--knust-gold);
+    padding-bottom: 10px;
+    margin-bottom: 25px;
+    font-size: 22px;
+}
+
+.voter-guidelines ul {
+    list-style-type: disc;
+    padding-left: 25px;
+}
+
+.voter-guidelines ul li {
+    margin-bottom: 14px;
+    font-size: 16px;
+    line-height: 1.6;
+    color: #222;
+}
+
+/* ===============================
+   FOOTER
+================================= */
+.footer {
+    background: rgba(0, 43, 27, 0.75);
+    color: var(--knust-gold);
+    text-align: center;
+    padding: 20px;
+    margin-top: 50px;
+    border-radius: 12px 12px 0 0;
+    font-size: 13px;
+}
+.voter-guidelines {
+    background: solid white; /* solid white for readability */
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 12px;
+    padding: 30px 35px;      /* ample spacing for readability */
+    margin-bottom: 40px;      /* separates from other sections */
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1); /* soft floating shadow */
+}
+
+.voter-guidelines h2 {
+    color: var(--knust-green);
+    border-bottom: 3px solid var(--knust-gold);
+    padding-bottom: 10px;
+    margin-bottom: 25px;
+    font-size: 22px;
+}
+
+.voter-guidelines ul {
+    list-style-type: disc;    /* clear bullets */
+    padding-left: 25px;
+}
+
+.voter-guidelines ul li {
+    margin-bottom: 14px;      /* spacing between points */
+    font-size: 16px;
+    line-height: 1.6;         /* makes it easy on the eyes */
+    color: #222;
+}
+ /* MAIN CONTAINERS */
+.container, .dashboard-container, .login-container, .card, .info-box {
+    background: rgba(255, 255, 255, 0.6); /* more solid */
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 12px;
+    padding: 30px 40px;
+    margin: 40px auto;
+    max-width: 900px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+}
+
+/* VOTER GUIDELINES */
+.voter-guidelines {
+    background: rgba(255, 248, 220, 0.6); /* more solid but still light gold */
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 12px;
+    padding: 30px 35px;
+    margin-bottom: 40px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+}
+/* BACKGROUND WRAPPER */
+/* BACKGROUND WRAPPER FOR LOGIN PAGE */
+.bg-wrapper {
+    background: url('images/login_bg.jpg') no-repeat center center;
+    background-size: cover;
+    padding: 60px 20px; /* inset spacing around the login container */
+    min-height: 100vh;  /* full height */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+/* BACKGROUND WRAPPER */
+.bg-wrapper {
+    background: url('images/login_bg.jpg') no-repeat center center;
+    background-size: cover;
+    padding: 60px 20px; /* inset spacing around the login container */
+    min-height: 100vh;  /* full height */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* LOGIN CONTAINER WITHOUT TRANSPARENCY */
+.login-container {
+    background: #ffffff; /* solid white for readability */
+    border-radius: 12px;
+    padding: 40px 50px;
+    max-width: 400px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.25); /* subtle shadow */
+}
+
+/* LOGO */
+.logo img {
+    width: 120px;
+    margin-bottom: 20px;
+}
+
+/* HEADINGS */
+.login-container h2 {
+    color: #006400; /* KNUST green */
+    margin-bottom: 10px;
+}
+
+.login-container p.note {
+    font-size: 14px;
+    color: #222;
+    margin-bottom: 20px;
+}
+
+/* INPUT FIELDS */
+.login-container input {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 15px;
+    background: #f4f6f5; /* solid light input background */
+    color: #222;
+}
+
+.login-container input:focus {
+    outline: none;
+    border: 2px solid #006400;
+}
+
+/* BUTTONS */
+.login-container button {
+    width: 100%;
+    padding: 12px;
+    background-color: #006400; /* KNUST green */
+    color: #FFD700;             /* KNUST gold */
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+    margin-top: 10px;
+}
+
+.login-container button:hover {
+    background-color: #004d00;
+    transform: translateY(-2px);
+}
+
+/* ERROR & FOOTER */
+.login-container .error {
+    color: #b00020;
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+.login-container .footer-note {
+    font-size: 12px;
+    color: #555;
+    margin-top: 20px;
+}
+/* BODY AND BACKGROUND */
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    margin: 0;
+    color: #222;
+}
+
+.bg-wrapper {
+    background: url('images/login_bg.jpg') no-repeat center center;
+    background-size: cover;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* LOGIN CONTAINER */
+.login-container {
+    position: relative;
+    background: rgba(255,255,255,0); /* initially transparent */
+    border-radius: 12px;
+    padding: 40px 50px;
+    max-width: 400px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+    overflow: hidden;
+    transition: background 0.5s ease;
+}
+
+/* ANIMATED OVERLAY */
+.login-container .overlay {
+    position: absolute;
+    top: 0;
+    left: -100%; /* start off screen */
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.95); /* solid overlay */
+    z-index: 1;
+    transition: left 0.5s ease;
+}
+
+/* ELEMENTS ABOVE OVERLAY */
+.login-container input,
+.login-container button,
+.login-container .logo,
+.login-container h2,
+.login-container p {
+    position: relative;
+    z-index: 2;
+}
+
+/* TRIGGER ANIMATION ON FOCUS */
+.login-container:has(input:focus) .overlay {
+    left: 0;
+}
+
+/* LOGO */
+.logo img {
+    width: 120px;
+    margin-bottom: 20px;
+}
+
+/* HEADINGS */
+.login-container h2 {
+    color: #006400; /* KNUST green */
+    margin-bottom: 10px;
+}
+
+.login-container p.note {
+    font-size: 14px;
+    color: #222;
+    margin-bottom: 20px;
+}
+
+/* INPUT FIELDS */
+.login-container input {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 15px;
+    background: #f4f6f5; /* solid input background */
+    color: #222;
+}
+
+.login-container input:focus {
+    outline: none;
+    border: 2px solid #006400;
+}
+
+/* BUTTONS */
+.login-container button {
+    width: 100%;
+    padding: 12px;
+    background-color: #006400; /* KNUST green */
+    color: #FFD700;             /* KNUST gold */
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+    margin-top: 10px;
+}
+
+.login-container button:hover {
+    background-color: #004d00;
+    transform: translateY(-2px);
+}
+
+/* ERROR & FOOTER */
+.login-container .error {
+    color: #b00020;
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+.login-container .footer-note {
+    font-size: 12px;
+    color: #555;
+    margin-top: 20px;
+}
+/* LOGIN CONTAINER */
+.login-container {
+    position: relative;
+}
+
+/* OVERLAY */
+.overlay {
+    position: absolute;
+    bottom: -100%;
+    left: 0;
+    width: 100%;
+    height: 60%;
+    background: rgba(255, 255, 255, 0.95);
+    z-index: 1;
+    transition: bottom 0.6s ease;
+}
+
+/* EVERYTHING ABOVE OVERLAY */
+.login-container .logo,
+.login-container h2,
+.login-container p,
+.login-container input,
+.login-container button {
+    position: relative;
+    z-index: 2;
+}
+/* ===============================
+   SOLID DASHBOARD (NO TRANSPARENCY)
+================================= */
+
+.dashboard-container {
+    background: #ffffff;           /* solid white */
+    backdrop-filter: none;         /* remove blur */
+    -webkit-backdrop-filter: none; 
+    border: 1px solid #e0e0e0;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+}
+
+.dashboard-card {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.info-box {
+    background: #f9f9f9;           /* light neutral */
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border-left: 5px solid #006400;
+}
+
+.action-section {
+    margin-top: 25px;
+}
+.main-header {
+    background: #006400;
+}
+
+.navbar {
+    background: #FFD700;
+}
+/* ===============================
+   REMOVE ALL CONTAINERS
+================================= */
+
+.dashboard-container,
+.dashboard-card,
+.info-box {
+    background: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    padding: 0 !important;
+    margin: 0 auto 30px auto;
+    max-width: 900px;
+}
+.dashboard-page {
+    background-image: url("../images/dashboard_bg.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+/* ===============================
+   ROOT COLORS
+================================= */
+:root {
+    --knust-green: #006400;
+    --knust-green-dark: #004d00;
+    --knust-gold: #FFD700;
+    --text-dark: #222;
+    --text-light: #fff;
+}
+
+/* ===============================
+   RESET
+================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ===============================
+   BODY & BACKGROUND
+================================= */
+body.dashboard-page {
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: var(--text-dark);
+    background: url('../images/dashboard_bg.jpg') no-repeat center center fixed;
+    background-size: cover;
+    min-height: 100vh;
+}
+
+/* ===============================
+   HEADER
+================================= */
+.main-header {
+    background-color: var(--knust-green);
+    color: var(--knust-gold);
+    text-align: center;
+    padding: 25px 15px;
+}
+
+.main-header h1 {
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.main-header p {
+    font-size: 16px;
+    opacity: 0.9;
+}
+
+/* ===============================
+   NAVBAR
+================================= */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 20px;
+    background-color: var(--knust-gold);
+    color: var(--knust-green-dark);
+    font-weight: 600;
+    font-size: 14px;
+}
+
+/* ===============================
+   MAIN CONTENT
+================================= */
+.dashboard-content {
+    padding: 30px 20px;
+}
+
+/* Welcome Section */
+.welcome-section h2 {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--knust-green-dark);
+    margin-bottom: 10px;
+}
+
+.welcome-section .welcome-text {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+/* Guidelines Section */
+.guidelines-section {
+    margin-bottom: 30px;
+}
+
+.guidelines-section h3 {
+    font-size: 20px;
+    color: var(--knust-green);
+    margin-bottom: 10px;
+}
+
+.guidelines-section ul {
+    list-style-type: disc;
+    padding-left: 25px;
+}
+
+.guidelines-section ul li {
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+/* Actions Section */
+.actions-section button {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+    margin-right: 15px;
+    font-size: 16px;
+}
+
+.primary-btn {
+    background-color: var(--knust-green);
+    color: var(--knust-gold);
+}
+
+.primary-btn:hover {
+    background-color: var(--knust-green-dark);
+    transform: translateY(-2px);
+}
+
+.secondary-btn {
+    background-color: #555;
+    color: #fff;
+}
+
+.secondary-btn:hover {
+    background-color: #333;
+    transform: translateY(-2px);
+}
+
+/* ===============================
+   FOOTER
+================================= */
+.footer {
+    text-align: center;
+    padding: 20px;
+    font-size: 13px;
+    background-color: var(--knust-green);
+    color: var(--knust-gold);
+    margin-top: 40px;
+}
+/* ===============================
+   VOTING GUIDELINES PANEL
+================================= */
+.guidelines {
+    max-width: 500px;
+    width: 100%;
+    background-color: rgba(255, 215, 0, 0.1); /* subtle transparent gold */
+    border-left: 5px solid var(--secondary-color);
+    border-radius: var(--border-radius);
+    padding: 20px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.guidelines:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+}
+
+.guidelines h4 {
+    margin-bottom: 10px;
+    color: var(--primary-color);
+}
+
+.guidelines ul {
+    list-style-type: disc;
+    padding-left: 20px;
+}
+
+.guidelines li {
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+}

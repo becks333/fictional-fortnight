@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard - SRC Voting</title>
+<style>
+/* ===============================
+   ROOT COLORS & FONTS
+================================= */
+:root {
+    --primary-color: #006400; /* KNUST green */
+    --secondary-color: #FFD700; /* KNUST gold */
+    --bg-color: #f5f5f5;
+    --card-bg: #ffffff;
+    --text-color: #333;
+    --header-bg: #004d00;
+    --header-text: #fff;
+    --btn-bg: #006400;
+    --btn-hover: #004d00;
+    --footer-bg: #222;
+    --footer-text: #eee;
+    --border-radius: 10px;
+    --transition-speed: 0.3s;
+    --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ===============================
+   GLOBAL STYLES
+================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ===============================
+   LOGO
+================================= */
+.logo {
+    text-align: center;
+    padding: 20px 0;
+    background-color: var(--card-bg);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.logo img {
+    max-width: 150px;
+    height: auto;
+}
+
+/* ===============================
+   HEADER
+================================= */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    background-color: var(--header-bg);
+    color: var(--header-text);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.header h2 {
+    font-size: 1.5rem;
+}
+
+.header button {
+    padding: 8px 16px;
+    background-color: var(--btn-bg);
+    color: #fff;
+    border: none;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color var(--transition-speed);
+}
+
+.header button:hover {
+    background-color: var(--btn-hover);
+}
+
+/* ===============================
+   MAIN CONTAINER
+================================= */
+.container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;  /* stack panels vertically */
+    justify-content: center; /* center vertically in the page */
+    align-items: center;     /* center horizontally */
+    padding: 40px 20px;
+    gap: 20px;               /* space between panels */
+}
+
+/* ===============================
+   INFO PANEL
+================================= */
+.info-panel {
+    background-color: var(--card-bg);
+    padding: 30px;
+    border-radius: var(--border-radius);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    max-width: 500px;
+    width: 100%;
+    text-align: left;
+    transition: transform 0.2s;
+}
+
+.info-panel:hover {
+    transform: translateY(-5px);
+}
+
+.info-panel h3 {
+    margin-bottom: 20px;
+    color: var(--primary-color);
+}
+
+.info p {
+    margin-bottom: 10px;
+}
+
+.status {
+    font-weight: bold;
+    color: var(--secondary-color);
+}
+
+#startVotingBtn {
+    display: block;
+    width: 100%;
+    margin-top: 20px;
+    padding: 12px;
+    background-color: var(--primary-color);
+    color: #fff;
+    border: none;
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color var(--transition-speed);
+}
+
+#startVotingBtn:hover {
+    background-color: var(--btn-hover);
+}
+
+/* ===============================
+   VOTING GUIDELINES PANEL
+================================= */
+.guidelines {
+    max-width: 500px;
+    width: 100%;
+    background-color: rgba(255, 215, 0, 0.1); /* subtle transparent gold */
+    border-left: 5px solid var(--secondary-color);
+    border-radius: var(--border-radius);
+    padding: 20px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.guidelines h4 {
+    margin-bottom: 10px;
+    color: var(--primary-color);
+}
+
+.guidelines ul {
+    list-style-type: disc;
+    padding-left: 20px;
+}
+
+.guidelines li {
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+}
+
+/* ===============================
+   FOOTER
+================================= */
+footer {
+    text-align: center;
+    padding: 15px 0;
+    background-color: var(--footer-bg);
+    color: var(--footer-text);
+    font-size: 0.9rem;
+    margin-top: auto;
+}
+
+/* ===============================
+   BODY BACKGROUND
+================================= */
+body {
+    font-family: var(--font-family);
+    background: 
+        linear-gradient(rgba(245,245,245,0.85), rgba(245,245,245,0.85)),
+        url('images/background.png') no-repeat center center;
+    background-size: cover; /* makes the logo scale nicely */
+    color: var(--text-color);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+/* ===============================
+   LIQUID GLASS EFFECT FOR PANELS
+================================= */
+.info-panel, .guidelines {
+    background-color: rgba(255, 255, 255, 0.15); /* semi-transparent white */
+    backdrop-filter: blur(8px);                  /* frosted glass blur */
+    -webkit-backdrop-filter: blur(8px);          /* Safari support */
+    border: 1px solid rgba(255, 255, 255, 0.2);  /* subtle border for depth */
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);      /* keeps the hover shadow */
+    border-radius: var(--border-radius);
+    padding: 30px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+</style>
+</head>
+<body>
+
+<!-- LOGO -->
+<div class="logo">
+    <img src="images/knust_logo.png" alt="KNUST Logo" onerror="this.style.display='none'">
+</div>
+
+<!-- HEADER -->
+<div class="header">
+    <button id="backBtn">Back</button>
+    <h2>Online Voting System</h2>
+    <button id="logoutBtn">Logout</button>
+</div>
+
+<!-- MAIN -->
+<div class="container">
+    <!-- INFO PANEL -->
+    <div class="info-panel">
+        <h3>Welcome, <span id="welcomeName"></span>!</h3>
+        <div class="info">
+            <p><strong>Name:</strong> <span id="studentName"></span></p>
+            <p><strong>Student ID:</strong> <span id="studentID"></span></p>
+            <p><strong>Faculty:</strong> <span id="studentFaculty"></span></p>
+            <p><strong>Department:</strong> <span id="studentDept"></span></p>
+            <p><strong>Status:</strong> <span id="voteStatus" class="status"></span></p>
+        </div>
+        <p>You can now participate in the SRC elections.</p>
+        <button id="startVotingBtn">Start Voting</button>
+    </div>
+
+    <!-- VOTING GUIDELINES PANEL -->
+    <div class="guidelines">
+        <h4>Voting Guidelines</h4>
+        <ul>
+            <li>Each registered student may vote only once.</li>
+            <li>Select only one candidate per position.</li>
+            <li>All votes are encrypted and confidential.</li>
+            <li>Review your selections carefully before submission.</li>
+        </ul>
+    </div>
+</div>
+
+<footer>© 2026 KNUST SRC Elections. All Rights Reserved.</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>

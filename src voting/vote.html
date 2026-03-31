@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SRC Voting - Ballot Paper</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+/* BODY & BACKGROUND */
+body {
+    min-height: 100vh;
+    background-color: #b8e6a3; /* matching dashboard/login page */
+    color: #333;
+    font-family: Arial, sans-serif;
+    margin: 0;
+}
+
+/* HEADER */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #4CAF50;
+    color: white;
+    padding: 15px 25px;
+}
+
+.header h1 {
+    font-size: 1.5rem;
+}
+
+.header p {
+    font-size: 0.9rem;
+}
+
+.header button {
+    padding: 10px 20px;
+    background-color: #ff9800;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.header button:hover {
+    background-color: #e68900;
+}
+
+/* NAVBAR */
+.navbar {
+    background-color: #4CAF50;
+    padding: 10px 20px;
+    color: white;
+    font-weight: bold;
+    text-align: center;
+}
+
+/* MAIN CONTAINER */
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+}
+
+/* NOTE */
+.note {
+    margin-bottom: 20px;
+    font-style: italic;
+}
+
+/* CANDIDATE CARDS */
+.candidates {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    justify-content: center;
+    margin-bottom: 30px;
+}
+
+.card {
+    background-color: #ffffff;
+    width: 180px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    text-align: center;
+    padding: 10px;
+    transition: transform 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card img {
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 10px 10px 0 0;
+}
+
+.card h4 {
+    margin: 10px 0 5px 0;
+}
+
+.card p {
+    font-size: 0.85rem;
+    color: #555;
+}
+
+.card input[type="radio"] {
+    margin-top: 10px;
+}
+
+/* SUBMIT BUTTON */
+button[type="submit"] {
+    padding: 12px 25px;
+    background-color: #4CAF50;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+button[type="submit"]:hover {
+    background-color: #45a049;
+}
+
+/* ERROR MESSAGE */
+.error {
+    color: red;
+    margin-top: 10px;
+}
+
+/* FOOTER */
+.footer {
+    text-align: center;
+    padding: 15px;
+    background-color: #4CAF50;
+    color: white;
+    font-size: 0.9rem;
+    margin-top: 30px;
+}
+.card {
+    background-color: rgba(255, 255, 255, 0.15); /* frosted glass effect */
+    backdrop-filter: blur(6px);                 /* optional blur for effect */
+    -webkit-backdrop-filter: blur(6px);        /* Safari support */
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    border-radius: 10px;
+    padding: 10px;
+    text-align: center;
+    transition: transform 0.2s;
+}
+
+.card img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 10px 10px 0 0;
+    background-color: transparent; /* ensures no white behind transparent PNGs */
+}
+/* ===============================
+   CANDIDATE CARDS
+================================= */
+.card {
+    background-color: rgba(255, 255, 255, 0.15); /* frosted glass effect */
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px); /* Safari support */
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    border-radius: 10px;
+    padding: 10px;
+    text-align: center;
+    transition: transform 0.2s;
+    width: 220px;   /* increased width */
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card img {
+    width: 100%;
+    height: 180px;    /* increased height */
+    object-fit: cover; 
+    border-radius: 10px 10px 0 0;
+    background-color: transparent;
+}
+
+.card h4 {
+    margin: 10px 0 5px 0;
+    font-size: 1.05rem; /* slightly bigger text */
+}
+
+.card p {
+    font-size: 0.9rem; /* slightly bigger text */
+    color: #555;
+}
+
+.card input[type="radio"] {
+    margin-top: 10px;
+}
+
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+    <div>
+        <h1>Electoral Commission of the University</h1>
+        <p>Student Representative Council Elections 2026</p>
+    </div>
+    <button id="logoutBtn">Logout</button>
+</div>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    Official Voting Ballot
+</div>
+
+<!-- MAIN CONTAINER -->
+<div class="container vote-container">
+
+    <h2>Ballot Paper</h2>
+    <p class="note">Please select one candidate per position. Your vote is confidential.</p>
+<p> Vote Your Preferred SRC President FOR 2026/2027</p>
+    <form id="voteForm">
+
+        <!-- PRESIDENT -->
+        <h3>President</h3>
+        <div class="candidates">
+            <label class="card">
+                <input type="radio" name="president" value="John">
+                <img src="images/john.jpg" alt="John Doe">
+                <h4>John Doe</h4>
+                <p>Transparency & Development</p>
+            </label>
+
+            <label class="card">
+                <input type="radio" name="president" value="Mary">
+                <img src="images/mary.jpg" alt="Mary Smith">
+                <h4>Mary Smith</h4>
+                <p>Student Welfare First</p>
+            </label>
+
+            <label class="card">
+                <input type="radio" name="president" value="Samuel">
+                <img src="images/samuel.jpg" alt="Samuel Mensah">
+                <h4>Samuel Mensah</h4>
+                <p>Innovation & Unity</p>
+            </label>
+
+            <label class="card">
+                <input type="radio" name="president" value="Grace">
+                <img src="images/grace.jpg" alt="Grace Addo">
+                <h4>Grace Addo</h4>
+                <p>Leadership with Integrity</p>
+            </label>
+        </div>
+
+        <!-- VICE PRESIDENT -->
+        <h3>Vice President</h3>
+        <div class="candidates">
+            <label class="card">
+                <input type="radio" name="vp" value="Alex">
+                <img src="images/alex.jpg" alt="Alex Brown">
+                <h4>Alex Brown</h4>
+                <p>Innovation & Unity</p>
+            </label>
+
+            <label class="card">
+                <input type="radio" name="vp" value="Linda">
+                <img src="images/linda.jpg" alt="Linda White">
+                <h4>Linda White</h4>
+                <p>Leadership with Integrity</p>
+            </label>
+
+            <label class="card">
+                <input type="radio" name="vp" value="Kwame">
+                <img src="images/kwame.jpg" alt="Kwame Boateng">
+                <h4>Kwame Boateng</h4>
+                <p>Student Engagement & Growth</p>
+            </label>
+
+            <label class="card">
+                <input type="radio" name="vp" value="Aisha">
+                <img src="images/aisha.jpg" alt="Aisha Bello">
+                <h4>Aisha Bello</h4>
+                <p>Empowerment & Collaboration</p>
+            </label>
+        </div>
+
+        <button type="submit">Submit Vote</button>
+        <p id="voteError" class="error"></p>
+
+    </form>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+    © 2026 Electoral Commission | All Rights Reserved
+</div>
+
+<script src="js/script.js"></script>
+</body>
+</html>
